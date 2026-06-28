@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - SoutenancePro{% endblock %}
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    
+    {# Section 1 : Les Cartes de Statistiques (Widgets) #}
+    <div class="row g-4 mb-4">
+        
+        {# Carte Étudiants #}
+        <div class="col-sm-6 col-xl-4">
+            <div class="bg-white rounded d-flex align-items-center justify-content-between p-4 shadow-sm border-start border-primary border-4">
+                <i class="bi bi-people-fill text-primary fs-1"></i>
+                <div class="text-end">
+                    <p class="mb-2 text-muted small text-uppercase fw-bold">Étudiants Inscrits</p>
+                    <h3 class="mb-0 text-dark fw-bold">{{ total_etudiants }}</h3>
+                </div>
+            </div>
+        </div>
+
+        {# Carte Enseignants #}
+        <div class="col-sm-6 col-xl-4">
+            <div class="bg-white rounded d-flex align-items-center justify-content-between p-4 shadow-sm border-start border-success border-4">
+                <i class="bi bi-person-badge-fill text-success fs-1"></i>
+                <div class="text-end">
+                    <p class="mb-2 text-muted small text-uppercase fw-bold">Enseignants</p>
+                    <h3 class="mb-0 text-dark fw-bold">{{ total_enseignants }}</h3>
+                </div>
+            </div>
+        </div>
+
+        {# Carte Soutenances #}
+        <div class="col-sm-6 col-xl-4">
+            <div class="bg-white rounded d-flex align-items-center justify-content-between p-4 shadow-sm border-start border-warning border-4">
+                <i class="bi bi-calendar-check-fill text-warning fs-1"></i>
+                <div class="text-end">
+                    <p class="mb-2 text-muted small text-uppercase fw-bold">Soutenances Planifiées</p>
+                    <h3 class="mb-0 text-dark fw-bold">{{ total_soutenances }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {# Section 2 : Aperçu des dernières soutenances #}
+    <div class="bg-white rounded p-4 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+            <div>
+                <h5 class="mb-0 text-dark fw-bold">Soutenances Récemment Ajoutées</h5>
+                <small class="text-muted">Aperçu rapide des 5 derniers enregistrements</small>
+            </div>
+            <a href="{{ path('app_soutenance_index') }}" class="btn btn-sm btn-outline-primary px-3 rounded-pill">
+                Voir tout le planning <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col" class="text-secondary small text-uppercase fw-bold">Date & Heure</th>
+                        <th scope="col" class="text-secondary small text-uppercase fw-bold">Étudiant</th>
+                        <th scope="col" class="text-secondary small text-uppercase fw-bold">Thème</th>
+                        <th scope="col" class="text-secondary small text-uppercase fw-bold">Salle</th>
+                        <th scope="col" class="text-secondary small text-uppercase fw-bold text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for soutenance in soutenances %}
+                    <tr>
+                        <td class="fw-bold text-dark">
+                            <i class="bi bi-calendar3 text-muted me-1"></i> 
+                            {{ soutenance.date ? soutenance.date|date('d/m/Y') : '-' }} 
+                            <span class="text-muted font-weight-normal ms-1">
+                                {{ soutenance.time ? soutenance.time|date('H:i') : '' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="fw-semibold text-dark">
+                                {{ soutenance.etudiant ? (soutenance.etudiant.nom|upper ~ ' ' ~ soutenance.etudiant.prenoms) : 'Aucun' }}
+                            </span>
+                        </td>
+                        <td class="text-muted text-truncate" style="max-width: 300px;">
+                            {{ soutenance.etudiant ? soutenance.etudiant.themeMemoire : '-' }}
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border">
+                                <i class="bi bi-door-open me-1 text-secondary"></i>
+                                {{ soutenance.salle ? soutenance.salle.nom : 'À attribuer' }}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a href="{{ path('app_soutenance_show', {'id': soutenance.id}) }}" class="btn btn-sm btn-light border-0" title="Consulter">
+                                <i class="bi bi-chevron-right text-primary"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                            Aucune soutenance enregistrée dans le système pour le moment.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

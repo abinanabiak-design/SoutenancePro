@@ -1,0 +1,129 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la Soutenance{% endblock %}
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    <div class="row">
+        <div class="col-sm-12 col-xl-8 mx-auto">
+            <div class="bg-light rounded p-4 shadow-sm">
+                
+                {# En-tête #}
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                    <h4 class="mb-0 text-dark font-weight-bold">
+                        <i class="bi bi-eye text-primary"></i> Fiche de Soutenance
+                    </h4>
+                    <a href="{{ path('app_soutenance_index') }}" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Retour à la liste
+                    </a>
+                </div>
+
+                {# Contenu des détails #}
+                <div class="row g-4">
+                    {# Bloc Date & Heure #}
+                    <div class="col-md-6">
+                        <label class="text-muted small d-block">Date de la soutenance</label>
+                        <span class="text-dark fw-bold fs-5">
+                            <i class="bi bi-calendar3 text-success me-2"></i>
+                            {{ soutenance.date ? soutenance.date|date('d/m/Y') : 'Non définie' }}
+                        </span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small d-block">Heure de passage</label>
+                        <span class="text-dark fw-bold fs-5">
+                            <i class="bi bi-clock text-danger me-2"></i>
+                            {{ soutenance.time ? soutenance.time|date('H:i') : 'Non définie' }}
+                        </span>
+                    </div>
+
+                    {# Bloc Étudiant #}
+                    <div class="col-12 border-top pt-3">
+                        <label class="text-muted small d-block">Candidat / Étudiant</label>
+                        <div class="p-3 bg-white rounded border mt-1">
+                            <h5 class="text-dark mb-1 fw-bold">
+                                <i class=" text-primary me-14">Nom & Prénoms :</i>
+                                {{ soutenance.etudiant ? (soutenance.etudiant.nom|upper ~ ' ' ~ soutenance.etudiant.prenoms) : 'Aucun étudiant associé' }}
+                            </h5>
+                            {% if soutenance.etudiant %}
+                                <span class="badge bg-info text-dark">Filière : {{ soutenance.etudiant.filiere }}</span>
+                            {% endif %}
+                            <h5 class="text-dark mb-1 fw-bold">
+                                <i class=" text-primary me-14">Thème du mémoire :</i>
+                                {{ soutenance.etudiant ? soutenance.etudiant.themeMemoire : 'Aucun étudiant associé' }}
+                            </h5>
+                        </div>
+                    </div>
+
+                    {# Bloc Jury #}
+                    <div class="col-12 border-top pt-4 mt-4">
+                        <span class="text-muted small text-uppercase fw-bold tracking-wider d-block mb-3">
+                            <i class="bi bi-shield-check text-dark me-2"></i> Composition du Jury
+                        </span>
+                        
+                        <div class="p-4 bg-white rounded shadow-sm border-start border-dark border-3 border-top-0 border-end-0 border-bottom-0">
+                            <div class="row g-4 align-items-center">
+                                
+                                {# Section Président du Jury #}
+                                <div class="col-md-5">
+                                    <span class="text-muted small d-block mb-1 text-uppercase">Président du Jury</span>
+                                    <h5 class="text-dark fw-bold mb-2">
+                                        <i class=" text-secondary me-2 small"></i>
+                                        {{ soutenance.presidentJury ? (soutenance.presidentJury.nom|upper ~ ' ' ~ soutenance.presidentJury.prenoms) : 'Non attribué' }}
+                                    </h5>
+                                    {% if soutenance.presidentJury %}
+                                        <span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-pill small fw-semibold">
+                                            <i class="bi bi-bookmark-star me-1 text-warning"></i> {{ soutenance.presidentJury.specialite|default('Enseignant chercheur') }}
+                                        </span>
+                                    {% endif %}
+
+                                    <span class="text-muted small d-block mb-1 text-uppercase">Rapporteur</span>
+                                    <h5 class="text-dark fw-bold mb-2">
+                                        <i class=" text-secondary me-2 small"></i>
+                                        {{ soutenance.rapporteur ? (soutenance.rapporteur.nom|upper ~ ' ' ~ soutenance.rapporteur.prenoms) : 'Non attribué' }}
+                                    </h5>
+                                    {% if soutenance.rapporteur %}
+                                        <span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-pill small fw-semibold">
+                                            <i class="bi bi-bookmark-star me-1 text-warning"></i> {{ soutenance.rapporteur.specialite|default('Enseignant chercheur') }}
+                                        </span>
+                                    {% endif %}
+
+                                    <span class="text-muted small d-block mb-1 text-uppercase">Examinateur</span>
+                                    <h5 class="text-dark fw-bold mb-2">
+                                        <i class=" text-secondary me-2 small"></i>
+                                        {{ soutenance.examinateur ? (soutenance.examinateur.nom|upper ~ ' ' ~ soutenance.examinateur.prenoms) : 'Non attribué' }}
+                                    </h5>
+                                    {% if soutenance.rapporteur %}
+                                        <span class="badge bg-light text-dark border px-2.5 py-1.5 rounded-pill small fw-semibold">
+                                            <i class="bi bi-bookmark-star me-1 text-warning"></i> {{ soutenance.examinateur.specialite|default('Enseignant chercheur') }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Bloc Salle #}
+                    <div class="col-12 border-top pt-3">
+                        <label class="text-muted small d-block font-weight-bold">Lieu / Salle d'examen</label>
+                        <span class="text-dark d-block mt-1 fs-5">
+                            <i class="bi bi-door-open-fill text-secondary me-2"></i>
+                            Salle affectée : <strong class="text-success">{{ soutenance.salle ? soutenance.salle.nom : 'Aucune salle affectée' }}</strong>
+                        </span>
+                    </div>
+                </div>
+
+                {# Actions en bas de page #}
+                <div class="d-flex justify-content-end gap-2 mt-5 pt-3 border-top">
+                    <a href="{{ path('app_soutenance_edit', {'id': soutenance.id}) }}" class="btn btn-warning px-4 text-white">
+                        <i class="bi bi-pencil-square"></i> Modifier la programmation
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

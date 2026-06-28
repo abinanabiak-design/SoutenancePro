@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Soutenances{% endblock %}
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-white rounded p-4 shadow-sm">
+        
+        {# En-tête avec bouton d'ajout #}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0 text-dark fw-bold">Planning des Soutenances</h4>
+            <a href="{{ path('app_soutenance_new') }}" class="btn btn-success btn-sm px-3">
+                <i class="bi bi-plus-circle me-1"></i> Planifier une soutenance
+            </a>
+        </div>
+
+        {# Tableau de la liste des soutenances #}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col" class="text-secondary fw-semibold">Date</th>
+                        <th scope="col" class="text-secondary fw-semibold">Heure</th>
+                        <th scope="col" class="text-secondary fw-semibold">Étudiant</th>
+                        <th scope="col" class="text-secondary fw-semibold">Filière</th>
+                        <th scope="col" class="text-secondary fw-semibold">Thème du Mémoire</th>
+                        <th scope="col" class="text-secondary fw-semibold">Salle</th>
+                        <th scope="col" class="text-secondary fw-semibold text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for soutenance in soutenances %}
+                    <tr>
+                        <td class="fw-bold text-dark">
+                            {{ soutenance.date ? soutenance.date|date('d/m/Y H:i') : 'Non définie' }}
+                        </td>
+                        <td class="fw-bold text-dark">
+                            {{ soutenance.time ? soutenance.time|date('H:i') : 'Non définie' }}
+                        </td>
+                        <td>
+                            {# Relation vers l'étudiant (ajuste selon tes propriétés) #}
+                            {{ soutenance.etudiant ? (soutenance.etudiant.nom ~ ' ' ~ soutenance.etudiant.prenoms) : 'Aucun' }}
+                        </td>
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                {{ soutenance.etudiant ? soutenance.etudiant.filiere : '-' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                {{ soutenance.etudiant ? soutenance.etudiant.themeMemoire : '-' }}
+                            </span>
+                        </td>
+                        
+                        <td>
+                            <span class="badge bg-light text-dark border">
+                                <i class="bi bi-door-open me-1"></i> {{ soutenance.salle ? soutenance.salle.nom : 'À attribuer' }}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <div class="btn-group" role="group">
+                                <a href="{{ path('app_soutenance_show', {'id': soutenance.id}) }}" class="btn btn-sm btn-outline-primary" title="Voir les détails">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{{ path('app_soutenance_edit', {'id': soutenance.id}) }}" class="btn btn-sm btn-outline-warning" title="Modifier">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">
+                            <i class="bi bi-calendar-x fs-3 d-block mb-2"></i>
+                            Aucune soutenance n'est planifiée pour le moment.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

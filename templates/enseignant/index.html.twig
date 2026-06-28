@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Enseignants{% endblock %}
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light rounded p-4 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0 text-dark font-weight-bold">Liste des Enseignants</h3>
+            <a href="{{ path('app_enseignant_new') }}" class="btn btn-primary shadow-sm">
+                <i class="bi bi-plus-circle"></i> Ajouter un enseignant
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark text-white">
+                    <tr>
+                        <th scope="col" class="py-3">ID</th>
+                        <th scope="col" class="py-3">Nom Complet</th>
+                        <th scope="col" class="py-3">Email</th>
+                        <th scope="col" class="py-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for enseignant in enseignants %}
+                    <tr>
+                        <td class="font-weight-bold">#{{ enseignant.id }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-sm bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px;">
+                                    {{ enseignant.nom|slice(0, 1)|upper }}
+                                </div>
+                                <span>M./Mme {{ enseignant.nom|upper }} {{ enseignant.prenoms }}</span>
+                            </div>
+                        </td>
+                        <td>{{ enseignant.email }}</td>
+                        <td class="text-center">
+                            <a href="{{ path('app_enseignant_show', {'id': enseignant.id}) }}" class="btn btn-sm btn-outline-info me-1">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{{ path('app_enseignant_edit', {'id': enseignant.id}) }}" class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">Aucun enseignant enregistré.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

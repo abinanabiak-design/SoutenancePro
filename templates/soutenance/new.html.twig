@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Planifier une Soutenance{% endblock %}
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-sm-12 col-xl-10 mx-auto">
+            <div class="bg-light rounded p-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0 text-dark font-weight-bold"><i class="bi bi-calendar-event text-primary"></i> Planifier une nouvelle Soutenance</h4>
+                    <a href="{{ path('app_soutenance_index') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i> Annuler</a>
+                </div>
+
+                <form method="post" action="{{ form.vars.action }}">
+                    {{ form_row(form._token) }}
+
+                    <h5 class="text-primary border-bottom pb-2 mb-3">1. Informations Générales</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-dark font-weight-bold">Date</label>
+                            {{ form_widget(form.date, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-dark font-weight-bold">Heure</label>
+                            {{ form_widget(form.time, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-dark font-weight-bold">Salle affectée</label>
+                            {{ form_widget(form.salle, {'attr': {'class': 'form-select'}}) }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-dark font-weight-bold">Président du Jury</label>
+                            {{ form_widget(form.presidentJury, {'attr': {'class': 'form-select'}}) }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-dark font-weight-bold">Rapporteur</label>
+                            {{ form_widget(form.rapporteur, {'attr': {'class': 'form-select'}}) }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-dark font-weight-bold">Examinateur</label>
+                            {{ form_widget(form.examinateur, {'attr': {'class': 'form-select'}}) }}
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-dark font-weight-bold">Sélectionner l'Étudiant</label>
+                            {{ form_widget(form.etudiant, {'attr': {'class': 'form-select'}}) }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-end">
+                        <button type="submit" class="btn btn-primary px-5 shadow-sm">
+                            <i class="bi bi-calendar-plus"></i> Programmer la soutenance
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
